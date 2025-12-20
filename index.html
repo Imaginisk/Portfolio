@@ -1,156 +1,275 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Felipe Melo | Desenvolvedor Front-end</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css" />
-    <script
-      src="https://kit.fontawesome.com/yourcode.js"
-      crossorigin="anonymous"
-    ></script>
-    <link href="https://css.gg/add.css" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link href="https://css.gg/css" rel="stylesheet" />
   </head>
+
   <body>
-    <!-- Navegação -->
+    <!-- ===============================
+         NAVBAR
+    ================================ -->
     <nav>
-      <!-- Home, Sobre mim, Projetos, Contatos -->
       <ul class="itens-nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#sobre">Sobre mim</a></li>
+        <li><a href="#tecnologias">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+
+        <!-- Modo Claro / Escuro -->
         <li>
-          <a id="modoNoturno" onclick="modoNoturno()" href="#"
-            ><i class="gg-moon"></i
-          ></a>
+          <button class="theme-btn light" onclick="modoClaro()" aria-label="Modo claro">
+            ☀️
+          </button>
         </li>
         <li>
-          <a id="modoClaro" onclick="modoClaro()" href="#"
-            ><i class="gg-sun"></i
-          ></a>
+          <button class="theme-btn dark" onclick="modoNoturno()" aria-label="Modo escuro">
+            🌙
+          </button>
         </li>
-        <li><a href="#">Home</a></li>
-        <li><a href="#sobreMim">Sobre mim</a></li>
-        <li><a href="#copetencias">Projetos</a></li>
-        <li><a href="#contatos">Contatos</a></li>
+
       </ul>
-      <img id="sprites" src="imagens/tree2.png" alt="" />
     </nav>
-    <!-- Sessão Apresentação -->
-    <header class="apresentacao" id="apresentacao">
-      <h3>Olá, eu sou Felipe Melo<span class="anima"> |</span></h3>
-      <h4>Desenvolvedor Front-end em evolução para Full Stack</h4>
-      <p>Crio interfaces web com HTML, CSS e JavaScript focadas em usabilidade e aprendizado contínuo.</p>
-      <a
-        href="https://www.linkedin.com/in/felipe-melo-771aa1227/"
-        target="_blank"
-        ><span class="underline"> Linkedin</span></a
-      >
-      <a href="https://github.com/Imaginisk" target="_blank"
-        ><span class="underline">GitHub</span></a
-      >
+
+    <!-- ===============================
+         HERO
+    ================================ -->
+    <header class="apresentacao" id="home">
+       <h1>
+        Olá, eu sou <span id="typing-name" class="typing-cursor"></span>
+      </h1>
+
+
+      <h2>
+        Desenvolvedor Front-end em evolução para Full Stack
+      </h2>
+
+      <p>
+        Crio interfaces web com HTML, CSS e JavaScript, focadas em usabilidade,
+        aprendizado contínuo e projetos práticos.
+      </p>
+
+      <div id="hero-buttons" class="hero-buttons show">
+        <a href="#projetos" class="button"  class="btn primary">Ver Projetos</a>
+        <a
+          href="https://github.com/Imaginisk"
+          target="_blank"
+          class="button-secundario"
+          >GitHub</a
+        >
+        <a
+          href="https://www.linkedin.com/in/felipe-melo-771aa1227/"
+          target="_blank"
+          class="button-secundario"
+          >LinkedIn</a
+        >
+      </div>
+
+
     </header>
-    <!-- Sessão Sobre Mim -->
-    <section class="sobreMim" id="sobreMim">
-      <h3>Sobre Mim</h3>
+
+    <!-- ===============================
+         SOBRE MIM
+    ================================ -->
+    <section class="sobreMim" id="sobre">
       <div class="texto">
         <img
-          src="imagens/Sprite-0001.gif"
-          id="personagem"
-          onclick="funcaoSorrir()"
-          onmouseenter="funcaoSurpreso()"
-          alt="Imagem"
+          src="imagens/fotominha.jpg"
+          alt="Avatar pixel" class="foto-perfil" class="foto-wrapper"
         />
-        <p>
-           Sou desenvolvedor front-end em início de carreira, com base em lógica de programação e desenvolvimento web.
 
-            Atualmente trabalho com HTML, CSS e JavaScript, criando projetos práticos para evoluir minhas habilidades e me preparar para atuar como desenvolvedor full stack.
+        <div>
+          <h3>Sobre Mim</h3>
 
-            Busco oportunidades como desenvolvedor júnior ou estágio, onde eu possa contribuir com projetos reais e continuar evoluindo tecnicamente.
-
-        </p>
-      </div>
-
-      <a href="#" class="button">Currículo</a>
-      <ul>
-        <li><img id="sprites" src="imagens/tree2.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree2.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree2.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree2.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree2.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree2.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree2.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree2.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree.png" alt="" /></li>
-        <li><img id="sprites" src="imagens/tree2.png" alt="" /></li>
-      </ul>
-    </section>
-    <!-- Sessão habilidades -->
-    <section class="copetencias" id="copetencias">
-      <div class="habilidades">
-        <ul>
-          <li onmouseenter="descHtml()" onmouseleave="textNormal()" id="html">
-            .
-          </li>
-          <li onmouseenter="descJs()" onmouseleave="textNormal()" id="js">.</li>
-          <li onmouseenter="descPhp()" onmouseleave="textNormal()" id="php">
-            .
-          </li>
-          <li>Habilidade</li>
-        </ul>
-      </div>
-      <div class="descricao">
-        <p id="descricao">
-          /* Passe em cima para visualizar a descrição da habilidade. */
-        </p>
+          <p>
+            Sou desenvolvedor front-end em início de carreira, com base em lógica
+            de programação e desenvolvimento web.
+            <br /><br />
+            Atualmente trabalho com HTML, CSS e JavaScript, criando projetos
+            práticos para evoluir minhas habilidades e me preparar para atuar
+            como desenvolvedor full stack.
+            <br /><br />
+            Busco oportunidades como desenvolvedor júnior ou estágio, onde eu
+            possa contribuir com projetos reais e continuar evoluindo
+            tecnicamente.
+          </p>
+              <br>
+          <a href="curriculo.pdf" class="button" target="_blank">
+            Baixar Currículo
+          </a>
+        </div>
       </div>
     </section>
-    <!-- Sessão em progresso -->
-    <section class="cobrinha">
-      <h3>Cobrinha</h3>
-      <div class="button" style="color: white">Jogar!</div>
-    </section>
 
-    <!-- Sessão Projetos -->
-    <section class="projeto">
-      <!-- Projetos -->
-      <h3>Projetos</h3>
+    <!-- ===============================
+         TECNOLOGIAS
+    ================================ -->
+ <section class="competencias" id="tecnologias">
+  <h1>Tecnologias que utilizo:</h1>
+<br>
+  <div class="habilidades">
+    <ul class="tech-list">
+      <li
+        id="html"
+        class="tech-item"
+        onmouseenter="descHtml()"
+        onmouseleave="textNormal()"
+      >
+        <span>HTML</span>
+      </li>
+
+      <li
+        id="css"
+        class="tech-item"
+        onmouseenter="descCss()"
+        onmouseleave="textNormal()"
+      >
+        <span>CSS</span>
+      </li>
+
+      <li
+        id="js"
+        class="tech-item"
+        onmouseenter="descJs()"
+        onmouseleave="textNormal()"
+      >
+        <span>JavaScript</span>
+      </li>
+
+      <li
+        id="php"
+        class="tech-item"
+        onmouseenter="descPhp()"
+        onmouseleave="textNormal()"
+      >
+        <span>PHP</span>
+      </li>
+    </ul>
+  </div>
+<br>
+  <div class="descricao">
+    <p id="descricao">
+      Passe o mouse sobre uma tecnologia para ver a descrição.
+    </p>
+  </div>
+</section>
+
+
+    <!-- ===============================
+         PROJETOS
+    ================================ -->
+    <section class="projeto" id="projetos">
+      <h1 style="text-align: center;">PROJETOS:</h1>
+      <br>
+
       <div class="projetos">
-        <a
-          href="https://imaginisk.github.io/Site-Projeto-Interdisciplinar/"
-          target="_blank"
-          id="inter"
-          >Site Interdiscinar</a
-        >
-        <a
-          href="https://imaginisk.github.io/Site-Zoonose/"
-          target="_blank"
-          id="zoo"
-          >Site em produção</a
-        >
-        <a
-          href="https://imaginisk.github.io/Site-Zoonose/"
-          target="_blank"
-          id="zoo"
-          >Site Zoonose</a
-        >
+        <!-- Projeto 1 -->
+        <div class="card-projeto">
+          <img
+            src="imagens/cupcakeEmpresa.jpg"
+            alt="Site Interdisciplinar"
+          />
+          <div class="conteudo">
+            <h4>Site Interdisciplinar</h4>
+            <p>
+              Projeto acadêmico com foco em layout responsivo e estruturação de
+              páginas web.
+            </p>
+            <span>HTML • CSS • JavaScript</span>
+            <a
+              href="https://imaginisk.github.io/Site-Projeto-Interdisciplinar/"
+              target="_blank"
+              >Ver Projeto</a
+            >
+          </div>
+        </div>
+
+        <!-- Projeto 2 -->
+        <div class="card-projeto">
+          <img src="imagens/ZoonoseImage.jpg" alt="Site Zoonose" />
+          <div class="conteudo">
+            <h4>Site Zoonose</h4>
+            <p>
+              Site institucional em produção para divulgação de informações
+              públicas.
+            </p>
+            <span>HTML • CSS • JavaScript</span>
+            <a
+              href="https://imaginisk.github.io/Site-Zoonose/"
+              target="_blank"
+              >Ver Projeto</a
+            >
+          </div>
+        </div>
+
+        <!-- Projeto 3 -->
+        <div class="card-projeto">
+          <img src="imagens/cobrinha.png" alt="Jogo da Cobrinha" />
+          <div class="conteudo">
+            <h4>Jogo da Cobrinha</h4>
+            <p>
+              Jogo clássico desenvolvido para praticar lógica, eventos e DOM.
+            </p>
+            <span>JavaScript • HTML • CSS</span>
+              <button class="btn-snake" onclick="openSnake()">Jogar</button>
+          </div>
+        </div>
       </div>
     </section>
-    <!-- Contatos -->
-    <section class="contatos" id="contatos">
-      <!-- Redes sociais -->
+
+    <!-- ===============================
+         CONTATO
+    ================================ -->
+    <section class="contatos" id="contato">
+      <h3>Contato</h3>
+
       <ul>
-        <li><i class="gg-instagram"></i>Instagram</li>
-        <li><i class="gg-facebook"></i>Facebook</li>
-        <li><i class="gg-smartphone"></i>13 991360731</li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/felipe-melo-771aa1227/"
+            target="_blank"
+            >LinkedIn</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/Imaginisk" target="_blank">GitHub</a>
+        </li>
+        <li>
+          <a href="mailto:felipemelo.dev@gmail.com"
+            >felipemelo.dev@gmail.com</a
+          >
+        </li>
       </ul>
     </section>
-    <!-- Footer -->
+
+    <!-- ===============================
+         FOOTER
+    ================================ -->
     <footer>
-      <!-- Footer -->
-      Copyright
+      <p>© 2025 Felipe Melo. Todos os direitos reservados.</p>
     </footer>
+
+    <!-- JS -->
     <script src="script.js"></script>
   </body>
+  <!-- MODAL COBRINHA -->
+<div id="snake-modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeSnake()">✕</button>
+
+    <h2>🐍 Jogo da Cobrinha</h2>
+
+    <canvas id="snake-canvas" width="400" height="400"></canvas>
+
+    <p class="hint">Use as setas do teclado</p>
+  </div>
+</div>
+
 </html>
-
-
