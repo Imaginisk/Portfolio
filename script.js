@@ -221,3 +221,46 @@ function resetGame() {
   alert("Game Over 😢");
   startSnakeGame();
 }
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+const gameArea = document.getElementById("game"); 
+// pode ser canvas ou div do jogo
+
+gameArea.addEventListener("touchstart", (e) => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+});
+
+gameArea.addEventListener("touchend", (e) => {
+  const touchEndX = e.changedTouches[0].clientX;
+  const touchEndY = e.changedTouches[0].clientY;
+
+  const diffX = touchEndX - touchStartX;
+  const diffY = touchEndY - touchStartY;
+
+  if (Math.abs(diffX) > Math.abs(diffY)) {
+    if (diffX > 0) moveRight();
+    else moveLeft();
+  } else {
+    if (diffY > 0) moveDown();
+    else moveUp();
+  }
+});
+
+function moveUp() {
+  if (direction !== "down") direction = "up";
+}
+
+function moveDown() {
+  if (direction !== "up") direction = "down";
+}
+
+function moveLeft() {
+  if (direction !== "right") direction = "left";
+}
+
+function moveRight() {
+  if (direction !== "left") direction = "right";
+}
