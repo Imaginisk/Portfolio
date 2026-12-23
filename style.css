@@ -38,7 +38,7 @@ article { display:flex; flex-direction:column; align-items:start; font-size:16px
 article img,.film { border-radius:12px; margin-bottom:20px }
 article p { margin-bottom:12px }
 article a,article button { margin-top:auto; line-height:40px }
-.film { display:grid; place-items:center; font-size:46px; color:#ffb4a1; background:repeating-linear-gradient(110deg,#372336 0 12px,#40253a 12px 24px) }
+.film { display:grid; place-items:center; font:bold italic clamp(24px,3vw,44px) Georgia; color:#ffb4a1; background:repeating-linear-gradient(110deg,#372336 0 12px,#40253a 12px 24px) }
 #sobre { gap:5%; margin-top:18px }
 #sobre img { width:22%; border-radius:16px; aspect-ratio:1 }
 #sobre div { max-width:680px }
