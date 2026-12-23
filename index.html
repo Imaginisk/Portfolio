@@ -1,276 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Felipe Melo | Desenvolvedor Front-end</title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css" />
-
-    <!-- Icons -->
-    <link href="https://css.gg/css" rel="stylesheet" />
-  </head>
-
-  <body>
-    <!-- ===============================
-         NAVBAR
-    ================================ -->
-    <nav>
-      <ul class="itens-nav">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#sobre">Sobre mim</a></li>
-        <li><a href="#tecnologias">Projetos</a></li>
-        <li><a href="#contato">Contato</a></li>
-
-        <!-- Modo Claro / Escuro -->
-        <li>
-          <button class="theme-btn light" onclick="modoClaro()" aria-label="Modo claro">
-            ☀️
-          </button>
-        </li>
-        <li>
-          <button class="theme-btn dark" onclick="modoNoturno()" aria-label="Modo escuro">
-            🌙
-          </button>
-        </li>
-
-      </ul>
-    </nav>
-
-    <!-- ===============================
-         HERO
-    ================================ -->
-    <header class="apresentacao" id="home">
-       <h1>
-        Olá, eu sou <span id="typing-name" class="typing-cursor"></span>
-      </h1>
-
-
-      <h2>
-        Desenvolvedor Front-end em evolução para Full Stack
-      </h2>
-
-      <p>
-        Crio interfaces web com HTML, CSS e JavaScript, focadas em usabilidade,
-        aprendizado contínuo e projetos práticos.
-      </p>
-
-      <div id="hero-buttons" class="hero-buttons show">
-        <a href="#projetos" class="button"  class="btn primary">Ver Projetos</a>
-        <a
-          href="https://github.com/Imaginisk"
-          target="_blank"
-          class="button-secundario"
-          >GitHub</a
-        >
-        <a
-          href="https://www.linkedin.com/in/felipe-melo-771aa1227/"
-          target="_blank"
-          class="button-secundario"
-          >LinkedIn</a
-        >
-      </div>
-
-
-    </header>
-
-    <!-- ===============================
-         SOBRE MIM
-    ================================ -->
-    <section class="sobreMim" id="sobre">
-      <div class="texto">
-        <img
-          src="imagens/fotominha.jpg"
-          alt="Avatar pixel" class="foto-perfil" class="foto-wrapper"
-        />
-
-        <div>
-          <h3>Sobre Mim</h3>
-
-          <p>
-            Sou desenvolvedor front-end em início de carreira, com base em lógica
-            de programação e desenvolvimento web.
-            <br /><br />
-            Atualmente trabalho com HTML, CSS e JavaScript, criando projetos
-            práticos para evoluir minhas habilidades e me preparar para atuar
-            como desenvolvedor full stack.
-            <br /><br />
-            Busco oportunidades como desenvolvedor júnior ou estágio, onde eu
-            possa contribuir com projetos reais e continuar evoluindo
-            tecnicamente.
-          </p>
-              <br>
-          <a href="curriculo.pdf" class="button" target="_blank">
-            Baixar Currículo
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===============================
-         TECNOLOGIAS
-    ================================ -->
- <section class="competencias" id="tecnologias">
-  <h1>Tecnologias que utilizo:</h1>
-<br>
-  <div class="habilidades">
-    <ul class="tech-list">
-      <li
-        id="html"
-        class="tech-item"
-        onmouseenter="descHtml()"
-        onmouseleave="textNormal()"
-      >
-        <span>HTML</span>
-      </li>
-
-      <li
-        id="css"
-        class="tech-item"
-        onmouseenter="descCss()"
-        onmouseleave="textNormal()"
-      >
-        <span>CSS</span>
-      </li>
-
-      <li
-        id="js"
-        class="tech-item"
-        onmouseenter="descJs()"
-        onmouseleave="textNormal()"
-      >
-        <span>JavaScript</span>
-      </li>
-
-      <li
-        id="php"
-        class="tech-item"
-        onmouseenter="descPhp()"
-        onmouseleave="textNormal()"
-      >
-        <span>PHP</span>
-      </li>
-    </ul>
-  </div>
-<br>
-  <div class="descricao">
-    <p id="descricao">
-      Passe o mouse sobre uma tecnologia para ver a descrição.
-    </p>
-  </div>
-</section>
-
-
-    <!-- ===============================
-         PROJETOS
-    ================================ -->
-    <section class="projeto" id="projetos">
-      <h1 style="text-align: center;">PROJETOS:</h1>
-      <br>
-
-      <div class="projetos">
-        <!-- Projeto 1 -->
-        <div class="card-projeto">
-          <img
-            src="imagens/CupcakeEmpresa.jpg"
-            alt="Site Interdisciplinar"
-          />
-          <div class="conteudo">
-            <h4>Site Interdisciplinar</h4>
-            <p>
-              Projeto acadêmico com foco em layout responsivo e estruturação de
-              páginas web.
-            </p>
-            <span>HTML • CSS • JavaScript</span>
-            <a
-              href="https://imaginisk.github.io/Site-Projeto-Interdisciplinar/"
-              target="_blank"
-              >Ver Projeto</a
-            >
-          </div>
-        </div>
-
-        <!-- Projeto 2 -->
-        <div class="card-projeto">
-          <img src="imagens/ZoonoseImage.jpg" alt="Site Zoonose" />
-          <div class="conteudo">
-            <h4>Site Zoonose</h4>
-            <p>
-              Site institucional em produção para divulgação de informações
-              públicas.
-            </p>
-            <span>HTML • CSS • JavaScript</span>
-            <a
-              href="https://imaginisk.github.io/Site-Zoonose/"
-              target="_blank"
-              >Ver Projeto</a
-            >
-          </div>
-        </div>
-
-        <!-- Projeto 3 -->
-        <div class="card-projeto">
-          <img src="imagens/cobrinha.png" alt="Jogo da Cobrinha" />
-          <div class="conteudo">
-            <h4>Jogo da Cobrinha</h4>
-            <p>
-              Jogo clássico desenvolvido para praticar lógica, eventos e DOM.
-            </p>
-            <span>JavaScript • HTML • CSS</span>
-              <button class="btn-snake" onclick="openSnake()">Jogar</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===============================
-         CONTATO
-    ================================ -->
-    <section class="contatos" id="contato">
-      <h3>Contato</h3>
-
-      <ul>
-        <li>
-          <a
-            href="https://www.linkedin.com/in/felipe-melo-771aa1227/"
-            target="_blank"
-            >LinkedIn</a
-          >
-        </li>
-        <li>
-          <a href="https://github.com/Imaginisk" target="_blank">GitHub</a>
-        </li>
-        <li>
-          <a href="mailto:felipemelo.dev@gmail.com"
-            >felipemelo.dev@gmail.com</a
-          >
-        </li>
-      </ul>
-    </section>
-
-    <!-- ===============================
-         FOOTER
-    ================================ -->
-    <footer>
-      <p>© 2025 Felipe Melo. Todos os direitos reservados.</p>
-    </footer>
-
-    <!-- JS -->
-    <script src="script.js"></script>
-  </body>
-  <!-- MODAL COBRINHA -->
-<div id="snake-modal" class="modal hidden">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeSnake()">✕</button>
-
-    <h2>🐍 Jogo da Cobrinha</h2>
-
-    <canvas id="snake-canvas" width="400" height="400"></canvas>
-
-    <p class="hint">Use as setas do teclado</p>
-  </div>
-</div>
-
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Felipe Melo | Jogos, web e edição de vídeo</title>
+  <meta name="description" content="Conheça os projetos de Felipe Melo em desenvolvimento web, jogos em Godot e edição de vídeo para a Penélope TCG.">
+  <link rel="icon" href="imagens/SpriteSite.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"><img src="imagens/SpriteSite.png" alt=""> Imaginisk</a>
+  <nav><a href="#projetos">Projetos</a><a href="#video">Vídeo</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a></nav>
+  <button id="theme" aria-label="Tema claro" aria-pressed="false">☼</button>
+</header>
+<main id="home">
+  <section class="hero">
+    <div>
+      <small>PORTFÓLIO / FELIPE MELO</small>
+      <h1>Felipe Melo<span>.</span></h1>
+      <p>Desenvolvo sites e jogos 2D. Também edito vídeos para a Penélope TCG.</p>
+      <div class="links"><a class="primary" href="#projetos">Ver projetos ↓</a><a href="https://github.com/Imaginisk">GitHub ↗</a></div>
+    </div>
+    <figure aria-label="Galeria da abertura de Lyria">
+      <img id="scene" src="imagens/05_awake.webp" alt="Lyria desperta na prisão">
+      <figcaption><strong>Lyria · Abertura</strong><button id="prev" aria-label="Cena anterior">←</button><output>05 / 05</output><button id="next" aria-label="Próxima cena">→</button></figcaption>
+    </figure>
+  </section>
+  <section id="projetos">
+    <h2>Projetos<span>.</span></h2>
+    <div class="grid">
+      <article>
+        <img src="imagens/01_sleeping.webp" alt="Lyria presa por correntes">
+        <small>GODOT 4 / METROIDVANIA</small>
+        <h3>Lyria</h3>
+        <p>Use a corrente para enfrentar os guardas, recuperar a chave e ativar o elevador da Umbraterra.</p>
+        <a href="https://github.com/Imaginisk/Lyria-Metroidvania">Ver jogo no GitHub ↗</a>
+      </article>
+      <article>
+        <img src="imagens/lyra.webp" alt="Salas da prisão em pixel art">
+        <small>GODOT / METROIDVANIA</small>
+        <h3>Lyra</h3>
+        <p>Explore três áreas interligadas da prisão. Consulte o mapa e abra o arsenal para trocar de arma.</p>
+        <a href="https://github.com/Imaginisk/JogoMetroidVania">Ver jogo no GitHub ↗</a>
+      </article>
+      <article>
+        <img src="imagens/cobrinha.png" alt="Cobrinha verde e maçã em pixel art">
+        <small>JAVASCRIPT / CANVAS</small>
+        <h3>Jogo da Cobrinha</h3>
+        <p>Coma as maçãs sem bater nas paredes ou na própria cauda. Jogue com as setas ou deslize o dedo.</p>
+        <button id="play">Jogar agora →</button>
+      </article>
+      <article>
+        <img loading="lazy" src="imagens/CupcakeEmpresa.jpg" alt="Página da loja de cupcakes">
+        <small>HTML / CSS / JAVASCRIPT</small>
+        <h3>Site de cupcakes</h3>
+        <p>Projeto interdisciplinar em que pratiquei a organização de páginas e o design responsivo.</p>
+        <a href="https://imaginisk.github.io/Site-Projeto-Interdisciplinar/">Visitar site ↗</a>
+      </article>
+      <article>
+        <img loading="lazy" src="imagens/ZoonoseImage.jpg" alt="Página do projeto Zoonose">
+        <small>HTML / CSS / JAVASCRIPT</small>
+        <h3>Zoonose</h3>
+        <p>Site institucional que reúne informações sobre zoonoses para a população.</p>
+        <a href="https://imaginisk.github.io/Site-Zoonose/">Visitar site ↗</a>
+      </article>
+      <article id="video">
+        <div class="film" aria-hidden="true">▶</div>
+        <small>EDIÇÃO DE VÍDEO</small>
+        <h3>Penélope TCG</h3>
+        <p>Faço a edição de vídeos da Penélope TCG sobre o universo dos jogos de cartas colecionáveis.</p>
+        <a href="mailto:felipemelo.dev@gmail.com?subject=Pen%C3%A9lope%20TCG">Pedir exemplos por e-mail ↗</a>
+      </article>
+    </div>
+  </section>
+  <section id="sobre">
+    <img loading="lazy" src="imagens/fotominha.jpg" alt="Felipe Melo">
+    <div><h2>Sobre mim<span>.</span></h2>
+      <p>Sou desenvolvedor front-end em início de carreira. Trabalho com HTML, CSS e JavaScript e estudo PHP para me tornar desenvolvedor full stack. Nos jogos, uso a Godot para criar cenários exploráveis e sistemas de combate.</p>
+      <p>Busco uma vaga de estágio ou de desenvolvedor júnior.</p>
+    </div>
+  </section>
+</main>
+<footer id="contato">
+  <h2>Contato<span>.</span></h2>
+  <div class="links"><a href="mailto:felipemelo.dev@gmail.com">felipemelo.dev@gmail.com ↗</a><a href="https://www.linkedin.com/in/felipe-melo-771aa1227/">LinkedIn ↗</a><a href="https://github.com/Imaginisk">GitHub ↗</a></div>
+</footer>
+<dialog aria-label="Jogo da Cobrinha">
+  <form method="dialog"><strong id="score"></strong><button aria-label="Fechar">×</button></form>
+  <canvas width="400" height="400" aria-label="Tabuleiro"></canvas>
+  <button id="start" class="primary">Começar</button>
+</dialog>
+</body>
 </html>
-
