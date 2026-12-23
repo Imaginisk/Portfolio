@@ -1,198 +1,276 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="Portfólio de Felipe Melo (Imaginisk), desenvolvedor front-end, criador de jogos em Godot e editor de vídeo para a Penélope TCG.">
-  <meta property="og:title" content="Felipe Melo · Portfólio">
-  <meta property="og:description" content="Desenvolvimento front-end, jogos em Godot e edição de vídeo.">
-  <meta property="og:image" content="https://imaginisk.github.io/Portfolio/imagens/fotominha.jpg">
-  <title>Felipe Melo · Portfólio</title>
+  <meta name="theme-color" content="#08131f">
+  <meta name="description" content="Felipe Melo (Imaginisk) — portfólio de desenvolvimento front-end, jogos em Godot e edição de vídeo com IA.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Felipe Melo • Portfólio criativo">
+  <meta property="og:description" content="Front-end, jogos 2D em Godot e edição de vídeo com IA.">
+  <meta property="og:image" content="https://imaginisk.github.io/Portfolio/imagens/05_awake.webp">
+  <title>Felipe Melo • Dev e criador digital</title>
+  <link rel="canonical" href="https://imaginisk.github.io/Portfolio/">
   <link rel="icon" href="imagens/SpriteSite.png">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="script.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="script.js?v=4"></script>
 </head>
 <body>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="#inicio"><img src="imagens/SpriteSite.png" alt="" width="35" height="35"> Imaginisk</a>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="header">
+  <div class="shell topbar">
+    <a class="brand" href="#inicio">
+      <img src="imagens/SpriteSite.png" width="32" height="32" alt="">
+      <span>imaginisk<span class="accent">.</span></span>
+    </a>
     <nav aria-label="Navegação principal">
       <a href="#projetos">Projetos</a>
-      <a href="#edicao">Edição</a>
-      <a href="#sobre">Sobre</a>
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#perfil">Sobre</a>
     </nav>
-    <div class="header-actions">
-      <button class="theme-toggle" id="theme" type="button" aria-label="Tema escuro" aria-pressed="false"><span aria-hidden="true">☾</span></button>
-      <a class="button button-small button-outline" href="#contato">Contato</a>
+    <div class="top-actions">
+      <button class="theme-toggle" id="theme" type="button" aria-label="Tema claro" aria-pressed="false" hidden><span aria-hidden="true">☼</span></button>
+      <a class="contact-nav" href="#contato">Contato <span class="external" aria-hidden="true"></span></a>
     </div>
   </div>
 </header>
 <main id="conteudo">
-  <section class="hero container" id="inicio" aria-labelledby="nome">
-    <div class="hero-info">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Disponível para estágio e vagas júnior</p>
-      <h1 id="nome">Felipe Melo<span>.</span></h1>
-      <p class="hero-role">Desenvolvedor front-end<br>e criador de jogos 2D</p>
-      <p class="hero-description">Desenvolvo interfaces para web, crio jogos em Godot e edito vídeos para a Penélope TCG.</p>
-      <div class="actions">
-        <a class="button button-primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
-        <a class="button button-outline" href="https://github.com/Imaginisk">GitHub <span class="arrow-up-right" aria-hidden="true"></span></a>
+  <section class="hero" id="inicio">
+    <div class="shell hero-layout">
+      <div class="intro">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Disponível para estágio e vagas júnior</p>
+        <h1>Felipe Melo<span class="accent">.</span></h1>
+        <p class="hero-role">Desenvolvedor front-end<br>e criador digital</p>
+        <p class="hero-text">Desenvolvo para a web, crio jogos 2D em Godot e edito vídeos com apoio de IA. Também desenho e exploro arte para jogos.</p>
+        <div class="actions">
+          <a class="button primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="https://github.com/Imaginisk">GitHub <span class="external" aria-hidden="true"></span></a>
+        </div>
       </div>
-    </div>
-    <figure class="profile">
-      <img src="imagens/retrato.webp" alt="Felipe Melo" width="600" height="720" fetchpriority="high">
-      <figcaption><a href="https://github.com/Imaginisk">@IMAGINISK</a></figcaption>
-    </figure>
-  </section>
 
-  <div class="work">
-    <section class="container section" id="projetos" aria-labelledby="trabalhos">
-      <div class="section-heading">
-        <h2 id="trabalhos">Projetos selecionados</h2>
-        <nav class="section-nav" aria-label="Seções de projetos">
-          <a href="#jogos">Jogos</a><a href="#web">Web</a><a href="#edicao">Vídeo</a>
-        </nav>
-      </div>
-      <h3 class="group-title" id="jogos">Desenvolvimento de jogos</h3>
-      <article class="feature">
-        <div class="feature-copy">
-          <p class="eyebrow">Godot 4 · Metroidvania</p>
-          <h4>Lyria</h4>
-          <p class="subtitle">A Prisão da Umbraterra</p>
-          <p>Explore uma prisão subterrânea, enfrente guardas com uma corrente e encontre a chave que dá acesso ao elevador.</p>
-          <div class="actions">
-            <button class="button button-light" id="open-lyria" type="button">Conhecer o jogo <span aria-hidden="true">→</span></button>
-            <a class="text-link" href="https://github.com/Imaginisk/Lyria-Metroidvania">Código <span class="arrow-up-right" aria-hidden="true"></span></a>
+      <article class="feature" aria-labelledby="destaque">
+        <div class="feature-top">
+          <span><span class="feature-dot" aria-hidden="true"></span> Projeto em destaque</span>
+          <span class="feature-platform">Godot 4</span>
+        </div>
+        <div class="feature-art">
+          <img src="imagens/05_awake.webp" alt="Lyria na abertura do jogo, dentro de uma cela da Umbraterra" width="1280" height="720" fetchpriority="high">
+          <div class="feature-info">
+            <div>
+              <span class="eyebrow">Metroidvania 2D</span>
+              <h2 id="destaque">Lyria<span class="accent">.</span></h2>
+              <p>A Prisão da Umbraterra</p>
+            </div>
+            <a class="launch" href="media/lyria-gameplay.mp4" data-dialog="case-lyria" data-play-video>
+              <span class="play-icon" aria-hidden="true"></span> Gameplay<span class="sr-only"> de Lyria</span>
+            </a>
           </div>
         </div>
-        <img class="feature-image" src="imagens/05_awake.webp" alt="Lyria desperta na prisão da Umbraterra" width="1280" height="720">
       </article>
-      <div class="project-grid">
-        <article class="card">
-          <img class="card-image lyra-image" src="imagens/lyra.webp" alt="Salas da Prisão da Umbraterra em pixel art" loading="lazy" width="800" height="450">
-          <div class="card-copy">
-            <p class="eyebrow">Godot · Metroidvania</p>
-            <h4>Lyra</h4>
-            <p>Projeto em Godot com três áreas conectadas, mapa do nível e um arsenal que permite alternar entre armas.</p>
-            <a class="text-link" href="https://github.com/Imaginisk/JogoMetroidVania#readme">Ver código e instruções <span class="arrow-up-right" aria-hidden="true"></span></a>
-          </div>
-        </article>
-        <article class="card">
-          <img class="card-image" src="imagens/cobrinha.webp" alt="Tabuleiro do Jogo da Cobrinha em partida" loading="lazy" width="720" height="400">
-          <div class="card-copy">
-            <p class="eyebrow">JavaScript · Canvas</p>
-            <h4>Jogo da Cobrinha</h4>
-            <p>Controle a cobrinha pelas setas do teclado ou com gestos no celular e tente superar sua pontuação.</p>
-            <button class="text-link" id="play" type="button">Jogar no navegador <span aria-hidden="true">→</span></button>
-          </div>
-        </article>
-      </div>
+    </div>
+  </section>
 
-      <h3 class="group-title web-title" id="web">Desenvolvimento web</h3>
-      <div class="project-grid">
-        <article class="card">
-          <div class="browser-frame">
-            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img class="card-image" src="imagens/site-cupcake.webp" alt="Página inicial do site de cupcakes" loading="lazy" width="1080" height="710">
-          </div>
-          <div class="card-copy">
-            <p class="eyebrow">HTML · CSS · JavaScript</p>
-            <h4>Site de cupcakes</h4>
-            <p>Projeto interdisciplinar de uma confeitaria, com catálogo de produtos e informações para encomendas.</p>
-            <div class="actions">
-              <a class="text-link" href="https://imaginisk.github.io/Site-Projeto-Interdisciplinar/">Visitar site <span class="arrow-up-right" aria-hidden="true"></span></a>
-              <a class="text-link secondary-link" href="https://github.com/Imaginisk/Site-Projeto-Interdisciplinar">Código <span class="arrow-up-right" aria-hidden="true"></span></a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="browser-frame">
-            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img class="card-image" src="imagens/site-zoonose.webp" alt="Página inicial do site de zoonoses" loading="lazy" width="1080" height="710">
-          </div>
-          <div class="card-copy">
-            <p class="eyebrow">HTML · CSS · JavaScript</p>
-            <h4>Site Zoonose</h4>
-            <p>Site institucional que reúne informações sobre o centro de controle de zoonoses e seus serviços.</p>
-            <div class="actions">
-              <a class="text-link" href="https://imaginisk.github.io/Site-Zoonose/">Visitar site <span class="arrow-up-right" aria-hidden="true"></span></a>
-              <a class="text-link secondary-link" href="https://github.com/Imaginisk/Site-Zoonose">Código <span class="arrow-up-right" aria-hidden="true"></span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </div>
-
-  <section class="container section" id="edicao" aria-labelledby="titulo-edicao">
-    <div class="edit-panel">
+  <section class="shell section" id="projetos" aria-labelledby="trabalhos">
+    <div class="section-heading">
       <div>
-        <p class="eyebrow">Edição de vídeo</p>
-        <h2 id="titulo-edicao">Penélope TCG</h2>
-        <p>Faço a edição dos vídeos da Penélope TCG sobre jogos de cartas colecionáveis.</p>
-        <a class="button button-primary" href="mailto:felipemelo.dev@gmail.com?subject=V%C3%ADdeos%20da%20Pen%C3%A9lope%20TCG">Solicitar exemplos <span class="arrow-up-right" aria-hidden="true"></span></a>
+        <p class="eyebrow section-kicker">Portfólio</p>
+        <h2 id="trabalhos">Projetos selecionados</h2>
       </div>
-      <div class="timeline" aria-hidden="true">
-        <div class="timeline-ruler"></div>
-        <div class="timeline-track"><i></i><i></i><i></i></div>
-        <div class="timeline-track timeline-audio"><i></i><i></i></div>
-        <div class="timeline-cursor"></div>
+      <div class="filters" id="project-filters" role="group" aria-label="Filtrar projetos" hidden>
+        <button type="button" aria-pressed="true" data-filter="all">Todos</button>
+        <button type="button" aria-pressed="false" data-filter="game">Jogos</button>
+        <button type="button" aria-pressed="false" data-filter="web">Web</button>
+        <button type="button" aria-pressed="false" data-filter="video">Vídeo</button>
+        <button type="button" aria-pressed="false" data-filter="art">Arte</button>
+      </div>
+    </div>
+    <p class="sr-only" id="filter-status" role="status"></p>
+
+    <div class="projects-grid" id="project-grid">
+      <article class="project lead" id="lyria" data-category="game">
+        <div class="lead-media">
+          <img src="imagens/lyria-jogo.webp" alt="A protagonista atravessa passarelas azuis perto do elevador na primeira fase de Lyria" width="1100" height="618" loading="lazy">
+          <span class="media-label">Captura do jogo</span>
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">Godot · GDScript</p>
+          <h3>Lyria</h3>
+          <p>Um metroidvania em que a protagonista enfrenta guardas com uma corrente e explora a prisão para encontrar a chave do elevador.</p>
+          <div class="actions">
+            <a class="text-link" href="https://github.com/Imaginisk/Lyria-Metroidvania#readme" data-dialog="case-lyria">Explorar o projeto <span aria-hidden="true">→</span></a>
+            <a class="text-link quiet" href="https://github.com/Imaginisk/Lyria-Metroidvania">Código <span class="external" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="lyra" data-category="game">
+        <img class="project-media lyra" src="imagens/lyra.webp" alt="Salas da prisão em pixel art com iluminação e mobiliário" width="800" height="450" loading="lazy">
+        <div class="project-copy">
+          <p class="eyebrow">Godot · GDScript</p>
+          <h3>Lyra</h3>
+          <p>Três áreas interligadas na Prisão da Umbraterra, com mapa do nível, arsenal e pontos de retorno.</p>
+          <a class="text-link" href="https://github.com/Imaginisk/JogoMetroidVania#readme">Ver jogo e instruções <span class="external" aria-hidden="true"></span></a>
+        </div>
+      </article>
+      <article class="project" id="cobrinha" data-category="game">
+        <img class="project-media" src="imagens/cobrinha.webp" alt="Tabuleiro do Jogo da Cobrinha em partida" width="720" height="400" loading="lazy">
+        <div class="project-copy">
+          <p class="eyebrow">JavaScript · Canvas</p>
+          <h3>Jogo da Cobrinha</h3>
+          <p>Jogue com as setas ou deslize no tabuleiro. Seu recorde fica salvo no navegador.</p>
+          <button class="text-link" id="play" type="button" hidden>Jogar agora <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <article class="project" id="cupcakes" data-category="web">
+        <img class="project-media web" src="imagens/site-cupcake.webp" alt="Página inicial do projeto de uma confeitaria" width="1080" height="710" loading="lazy">
+        <div class="project-copy">
+          <p class="eyebrow">HTML · CSS · JavaScript</p>
+          <h3>Site de cupcakes</h3>
+          <p>Projeto interdisciplinar de uma confeitaria, com catálogo e informações para encomendas.</p>
+          <div class="actions">
+            <a class="text-link" href="https://imaginisk.github.io/Site-Projeto-Interdisciplinar/">Visitar site <span class="external" aria-hidden="true"></span></a>
+            <a class="text-link quiet" href="https://github.com/Imaginisk/Site-Projeto-Interdisciplinar">Código <span class="external" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </article>
+      <article class="project" id="zoonose" data-category="web">
+        <img class="project-media web" src="imagens/site-zoonose.webp" alt="Página inicial do site do centro de zoonoses" width="1080" height="710" loading="lazy">
+        <div class="project-copy">
+          <p class="eyebrow">HTML · CSS · JavaScript</p>
+          <h3>Site Zoonose</h3>
+          <p>Site institucional que reúne informações sobre o centro de controle de zoonoses e seus serviços.</p>
+          <div class="actions">
+            <a class="text-link" href="https://imaginisk.github.io/Site-Zoonose/">Visitar site <span class="external" aria-hidden="true"></span></a>
+            <a class="text-link quiet" href="https://github.com/Imaginisk/Site-Zoonose">Código <span class="external" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project creative video-project" id="video" data-category="video">
+        <div class="project-copy">
+          <p class="eyebrow">Edição de vídeo · IA</p>
+          <h3>Penélope TCG</h3>
+          <p>Edito vídeos sobre jogos de cartas colecionáveis para a Penélope TCG. Uso ferramentas de IA como apoio no meu processo de edição.</p>
+          <a class="text-link" href="mailto:felipemelo.dev@gmail.com?subject=V%C3%ADdeos%20da%20Pen%C3%A9lope%20TCG">Solicitar exemplos <span class="external" aria-hidden="true"></span></a>
+        </div>
+        <div class="timeline" aria-hidden="true">
+          <div class="timeline-ruler"></div>
+          <div class="timeline-video"><i></i><i></i><i></i></div>
+          <div class="timeline-audio"><i></i><i></i></div>
+          <div class="timeline-cursor"></div>
+        </div>
+      </article>
+
+      <article class="project creative arts-project" id="arte" data-category="art">
+        <div class="art-strip">
+          <img src="imagens/03_release.webp" alt="Arte da abertura com detalhe de uma algema se abrindo" width="1280" height="720" loading="lazy">
+          <img src="imagens/04_head_up.webp" alt="Lyria se apoia na parede após se soltar" width="1280" height="720" loading="lazy">
+          <img src="imagens/05_awake.webp" alt="Lyria observa a saída da cela" width="1280" height="720" loading="lazy">
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">Arte de jogo · Sequência de abertura</p>
+          <h3>Arte de Lyria</h3>
+          <p>Quadros da abertura que apresentam a personagem e o ambiente da prisão antes da primeira fase.</p>
+          <a class="text-link" href="https://github.com/Imaginisk/Lyria-Metroidvania/tree/main/assets/cutscenes/opening" data-dialog="art-gallery">Abrir galeria <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="tools-section" id="ferramentas" aria-labelledby="ferramentas-titulo">
+    <div class="shell section tools-layout">
+      <div>
+        <p class="eyebrow section-kicker">Competências</p>
+        <h2 id="ferramentas-titulo">Ferramentas<br>de trabalho</h2>
+        <p class="section-description">Explore as tecnologias que uso e veja onde elas entram nos meus projetos.</p>
+      </div>
+      <div class="tools">
+        <details open>
+          <summary>Front-end <span>HTML · CSS · JavaScript</span></summary>
+          <p>Estruturo páginas, adapto interfaces a diferentes telas e programo a navegação e as interações no navegador. A Cobrinha é um exemplo de JavaScript com Canvas.</p>
+          <a class="text-link" href="#cobrinha">Ver projeto <span aria-hidden="true">→</span></a>
+        </details>
+        <details>
+          <summary>Jogos 2D <span>Godot · GDScript</span></summary>
+          <p>Trabalho com cenas, movimentação, combate e pontos de salvamento em jogos 2D. Lyria reúne essas mecânicas em uma primeira área jogável.</p>
+          <a class="text-link" href="#lyria">Ver projeto <span aria-hidden="true">→</span></a>
+        </details>
+        <details>
+          <summary>Edição de vídeo <span>Edição com apoio de IA</span></summary>
+          <p>Edito vídeos para a Penélope TCG e uso IA como apoio no fluxo de edição.</p>
+          <a class="text-link" href="#video">Ver trabalho <span aria-hidden="true">→</span></a>
+        </details>
+        <details>
+          <summary>Back-end <span>PHP em estudo</span></summary>
+          <p>Estudo PHP para ampliar minha base de front-end e evoluir em direção ao desenvolvimento full stack.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <section class="container about" id="sobre" aria-labelledby="titulo-sobre">
+  <section class="shell section about-layout" id="perfil" aria-labelledby="perfil-titulo">
+    <img class="portrait" src="imagens/retrato.webp" alt="Retrato de Felipe Melo" width="600" height="720" loading="lazy">
     <div>
-      <h2 id="titulo-sobre">Sobre mim</h2>
-      <p>Sou Felipe Melo, também conhecido como Imaginisk. Minha base é o desenvolvimento front-end, e estudo PHP para avançar em direção ao full stack. Nos meus jogos, trabalho com construção de fases, controles e sistemas de combate em Godot.</p>
-      <p>Busco oportunidades de estágio ou de desenvolvedor júnior.</p>
-    </div>
-    <div>
-      <h3>Tecnologias</h3>
-      <dl class="skills">
-        <div><dt>Front-end</dt><dd>HTML, CSS e JavaScript</dd></div>
-        <div><dt>Jogos</dt><dd>Godot e GDScript</dd></div>
-        <div><dt>Em estudo</dt><dd>PHP</dd></div>
-      </dl>
+      <p class="eyebrow section-kicker">Sobre</p>
+      <h2 id="perfil-titulo">Prazer, Felipe.</h2>
+      <p>Sou desenvolvedor front-end em início de carreira e publico meus projetos como Imaginisk. Além de criar sites, desenvolvo jogos 2D, faço desenhos e edito conteúdo em vídeo.</p>
+      <p>Busco uma oportunidade de estágio ou uma vaga júnior em desenvolvimento web.</p>
+      <a class="text-link" href="https://www.linkedin.com/in/felipe-melo-771aa1227/">Acessar LinkedIn <span class="external" aria-hidden="true"></span></a>
     </div>
   </section>
 </main>
+
 <footer id="contato">
-  <div class="container footer-inner">
+  <div class="shell contact-layout">
     <div>
       <h2>Vamos conversar?</h2>
-      <a class="footer-email" href="mailto:felipemelo.dev@gmail.com">felipemelo.dev@gmail.com <span class="arrow-up-right" aria-hidden="true"></span></a>
+      <a class="email" href="mailto:felipemelo.dev@gmail.com">felipemelo.dev@gmail.com</a>
     </div>
     <div class="actions">
-      <a class="button button-outline" href="https://www.linkedin.com/in/felipe-melo-771aa1227/">LinkedIn <span class="arrow-up-right" aria-hidden="true"></span></a>
-      <a class="button button-outline" href="https://github.com/Imaginisk">GitHub <span class="arrow-up-right" aria-hidden="true"></span></a>
+      <a class="button secondary" href="https://www.linkedin.com/in/felipe-melo-771aa1227/">LinkedIn <span class="external" aria-hidden="true"></span></a>
+      <a class="button secondary" href="https://github.com/Imaginisk">GitHub <span class="external" aria-hidden="true"></span></a>
     </div>
   </div>
 </footer>
 
-<dialog class="case-dialog" id="case-lyria" aria-labelledby="case-title">
+<dialog class="project-dialog" id="case-lyria" aria-labelledby="case-title">
   <form method="dialog" class="dialog-header">
     <strong id="case-title">Lyria · A Prisão da Umbraterra</strong>
     <button class="icon-button" aria-label="Fechar detalhes" autofocus>×</button>
   </form>
-  <figure class="case-gallery">
+  <div class="case-cover">
+    <video controls playsinline preload="none" poster="imagens/lyria-jogo.webp" width="1000" height="562" aria-label="Gameplay de Lyria">
+      <source src="media/lyria-gameplay.mp4" type="video/mp4">
+      <a href="media/lyria-gameplay.mp4">Baixar trecho do jogo</a>
+    </video>
+  </div>
+  <div class="case-copy">
+    <p class="clip-caption">Trecho sem áudio. Lyria sai da cela, desce pelo poço e experimenta o ataque de corrente perto do elevador.</p>
+    <h3>O que está jogável</h3>
+    <p>A primeira área reúne exploração, combate com corrente e um elevador que serve de ponto de retorno. A fase aceita teclado e controle.</p>
+    <h3>Como jogar</h3>
+    <p>Baixe o projeto pelo GitHub, importe <code>project.godot</code> na Godot 4 e pressione F5.</p>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/Imaginisk/Lyria-Metroidvania#readme">Abrir projeto <span class="external" aria-hidden="true"></span></a>
+      <button class="button secondary" type="button" data-next-dialog="art-gallery">Ver arte da abertura <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="project-dialog" id="art-gallery" aria-labelledby="gallery-title">
+  <form method="dialog" class="dialog-header">
+    <strong id="gallery-title">Galeria · Abertura de Lyria</strong>
+    <button class="icon-button" aria-label="Fechar galeria" autofocus>×</button>
+  </form>
+  <figure class="gallery">
     <img id="scene" src="imagens/01_sleeping.webp" alt="Lyria presa por correntes" width="1280" height="720" loading="lazy">
     <figcaption>
-      <span>Arte da abertura</span>
+      <p id="scene-caption">Lyria presa por correntes</p>
       <button class="icon-button" id="prev" type="button" aria-label="Cena anterior">←</button>
-      <output id="scene-count">1 de 5</output>
+      <output id="scene-count">1 / 5</output>
       <button class="icon-button" id="next" type="button" aria-label="Próxima cena">→</button>
     </figcaption>
   </figure>
-  <div class="case-copy">
-    <h3>Como funciona</h3>
-    <p>A primeira área jogável combina exploração, combate com corrente e coleta da chave da prisão. Ao ativar o elevador, o jogo salva um ponto de retomada.</p>
-    <h3>Como jogar</h3>
-    <p>Baixe o projeto pelo GitHub, importe o arquivo <code>project.godot</code> na Godot 4 e pressione F5. O jogo tem suporte para teclado e controle.</p>
-    <a class="button button-primary" href="https://github.com/Imaginisk/Lyria-Metroidvania#readme">Abrir projeto no GitHub <span class="arrow-up-right" aria-hidden="true"></span></a>
-  </div>
 </dialog>
 
 <dialog class="snake-dialog" id="snake-game" aria-labelledby="snake-title">
@@ -204,7 +282,7 @@
     <p id="score" role="status"></p>
     <canvas width="400" height="400" aria-label="Tabuleiro do Jogo da Cobrinha"></canvas>
     <p class="game-hint">Use as setas ou deslize no tabuleiro.</p>
-    <button id="start" class="button button-primary" type="button" autofocus>Começar</button>
+    <button id="start" class="button primary" type="button" autofocus>Começar</button>
   </div>
 </dialog>
 </body>

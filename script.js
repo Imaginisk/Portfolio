@@ -12,33 +12,88 @@ function savePreference(key, value) {
   try {
     localStorage.setItem(key, value);
   } catch {
-    // The site can run when the browser disables local storage.
+    // Preferences are optional when browser storage is disabled.
   }
 }
 
 const themeButton = get("theme");
-function applyTheme(dark) {
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  themeButton.setAttribute("aria-pressed", String(dark));
-  themeButton.firstElementChild.textContent = dark ? "☼" : "☾";
+function setTheme(theme) {
+  const isLight = theme === "light";
+  document.documentElement.dataset.theme = isLight ? "light" : "dark";
+  themeButton.setAttribute("aria-pressed", String(isLight));
+  themeButton.firstElementChild.textContent = isLight ? "☾" : "☼";
+  document.querySelector('meta[name="theme-color"]').content = isLight ? "#edf4f8" : "#08131f";
 }
 
-applyTheme(readPreference("portfolio-theme") === "dark");
+setTheme(readPreference("imaginisk-theme"));
+themeButton.hidden = false;
 themeButton.addEventListener("click", () => {
-  const dark = document.documentElement.dataset.theme !== "dark";
-  applyTheme(dark);
-  savePreference("portfolio-theme", dark ? "dark" : "light");
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  savePreference("imaginisk-theme", theme);
 });
 
-const caseDialog = get("case-lyria");
+const filters = get("project-filters");
+const filterButtons = Array.from(filters.querySelectorAll("[data-filter]"));
+const projects = Array.from(get("project-grid").querySelectorAll("[data-category]"));
+
+function filterProjects(category, announce = true) {
+  let visible = 0;
+  for (const project of projects) {
+    const included = category === "all" || project.dataset.category === category;
+    project.hidden = !included;
+    if (included) visible++;
+  }
+  for (const button of filterButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+  }
+  if (announce) {
+    const total = visible === 1 ? "1 projeto exibido" : visible + " projetos exibidos";
+    get("filter-status").textContent = total;
+  }
+}
+
+filters.hidden = false;
+for (const button of filterButtons) {
+  button.addEventListener("click", () => filterProjects(button.dataset.filter));
+}
+
+function showLinkedProject(anchor) {
+  const project = get(anchor.slice(1));
+  if (project && project.matches("[data-category]") && project.hidden) {
+    filterProjects(project.dataset.category, false);
+  }
+}
+
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener("click", () => showLinkedProject(link.hash));
+}
+window.addEventListener("hashchange", () => showLinkedProject(location.hash));
+
+const mainLinks = [...document.querySelectorAll(".topbar nav a")];
+const currentSection = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    for (const link of mainLinks) {
+      if (link.hash === "#" + entry.target.id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+}, { rootMargin: "-20% 0px -65% 0px" });
+
+for (const link of mainLinks) currentSection.observe(get(link.hash.slice(1)));
+currentSection.observe(get("inicio"));
+
+const gallery = get("art-gallery");
 const scenes = [
   ["01_sleeping", "Lyria presa por correntes"],
   ["02_no_response", "Lyria de olhos fechados"],
   ["03_release", "Uma algema se abre"],
-  ["04_head_up", "Lyria livre das correntes"],
-  ["05_awake", "Lyria desperta na prisão"]
+  ["04_head_up", "Lyria se apoia na parede"],
+  ["05_awake", "Lyria observa a saída da cela"]
 ];
 let sceneIndex = 0;
+let dialogTrigger;
 
 function changeScene(step) {
   sceneIndex = (sceneIndex + step + scenes.length) % scenes.length;
@@ -46,13 +101,39 @@ function changeScene(step) {
   const scene = get("scene");
   scene.src = "imagens/" + file + ".webp";
   scene.alt = description;
-  get("scene-count").value = `${sceneIndex + 1} de ${scenes.length}`;
+  get("scene-caption").textContent = description;
+  get("scene-count").value = `${sceneIndex + 1} / ${scenes.length}`;
 }
 
-get("open-lyria").addEventListener("click", () => caseDialog.showModal());
+for (const link of document.querySelectorAll("[data-dialog]")) {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    dialogTrigger = link;
+    const dialog = get(link.dataset.dialog);
+    dialog.showModal();
+    if (link.hasAttribute("data-play-video")) {
+      dialog.querySelector("video").play().catch(() => {});
+    }
+  });
+}
+
+for (const button of document.querySelectorAll("[data-next-dialog]")) {
+  button.addEventListener("click", () => {
+    button.closest("dialog").close();
+    get(button.dataset.nextDialog).showModal();
+  });
+}
+
+for (const dialog of document.querySelectorAll(".project-dialog")) {
+  dialog.addEventListener("close", () => {
+    dialog.querySelector("video")?.pause();
+    if (!document.querySelector(".project-dialog[open]")) dialogTrigger?.focus();
+  });
+}
+
 get("next").addEventListener("click", () => changeScene(1));
 get("prev").addEventListener("click", () => changeScene(-1));
-caseDialog.addEventListener("keydown", event => {
+gallery.addEventListener("keydown", event => {
   if (event.key === "ArrowLeft") changeScene(-1);
   if (event.key === "ArrowRight") changeScene(1);
 });
@@ -151,6 +232,7 @@ function tick() {
   }
 }
 
+get("play").hidden = false;
 get("play").addEventListener("click", () => {
   stopGame();
   resetGame();
